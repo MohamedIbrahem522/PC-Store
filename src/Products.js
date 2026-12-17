@@ -57,8 +57,8 @@ function ProductList() {
               }
             })
             .map(product =>
-              <div key={product.id} className="col-md-3 col-sm-6 mb-3">
-                <div className="card">
+              <div key={product.id} className="col-12 col-sm-6 col-md-4 col-lg-3 mb-3 d-flex">
+                <div className="card w-100">
                   <img
                     src={placeholderFor(product.category)}
                     className="card-img-top"

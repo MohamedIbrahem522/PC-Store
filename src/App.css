@@ -83,7 +83,7 @@
 
 
 .card{
-  height:430px;
+  height: 100%;
   border-radius: 5px;
   border: 2px solid #ccc;
   margin:4px;
@@ -101,7 +101,8 @@
   height: auto;
 }
 .pro{
-  height:190px;
+  min-height:190px;
+  height:auto;
   background-color: black;
   color:white;
   text-align: center;
