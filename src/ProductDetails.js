@@ -37,7 +37,7 @@ function ProductDetails({ products }) {
         <div className="row g-4 g-lg-5 align-items-start">
           <div className="col-lg-6">
             <div className="detail-media">
-              <img src={imageFor(product)} alt={`${product.category} photo`} />
+              <img src={imageFor(product)} alt={product.category} />
             </div>
           </div>
           <div className="col-lg-6">

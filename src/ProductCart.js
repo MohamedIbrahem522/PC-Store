@@ -38,7 +38,7 @@ function ProductCart({ products }) {
 
         <div className="cart-grid">
           <div className="cart-line">
-            <img src={imageFor(product)} alt={`${product.category} photo`} />
+            <img src={imageFor(product)} alt={product.category} />
             <div>
               <p className="product-meta">
                 {product.Brand} · {product.category}

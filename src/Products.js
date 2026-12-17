@@ -73,7 +73,7 @@ function ProductList() {
               >
                 <img
                   src={imageFor(product)}
-                  alt={`${product.category} photo`}
+                  alt={product.category}
                   loading="lazy"
                 />
                 {!product.Availability &&

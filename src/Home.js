@@ -49,7 +49,7 @@ function Home() {
             <div className="hero-visual">
               <img
                 src={imageFor(featured)}
-                alt={`${featured.category} photo`}
+                alt={featured.category}
               />
               <div className="hero-chip">
                 <strong>{featured.title}</strong>
