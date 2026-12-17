@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faStar, faShoppingCart } from "@fortawesome/free-solid-svg-icons";
+import { faShoppingCart } from "@fortawesome/free-solid-svg-icons";
 import { imageFor } from "./productImages";
 import "./App.css";
 
@@ -94,12 +94,6 @@ function ProductDetails({ products }) {
             <p className="demo-note">
               Demo: nothing is ordered and no payment is taken. The photo is a
               licensed stock image of this kind of part, not the exact model.
-            </p>
-            <p className="rating-note">
-              {[1, 2, 3, 4, 5].map(i =>
-                <FontAwesomeIcon key={i} icon={faStar} />
-              )}
-              <span>Sample rating</span>
             </p>
           </div>
         </div>
