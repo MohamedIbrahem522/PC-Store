@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import products from "./productsdata";
+import { placeholderFor } from "./placeholder";
 import "./App.css";
 
 function ProductList() {
@@ -59,9 +60,9 @@ function ProductList() {
               <div key={product.id} className="col-md-3 col-sm-6 mb-3">
                 <div className="card">
                   <img
-                    src={product.images[0]}
+                    src={placeholderFor(product.category)}
                     className="card-img-top"
-                    alt={product.title}
+                    alt={`${product.category} placeholder artwork`}
                   />
                   <div className="card-body pro">
                     <h5 className="card-title">

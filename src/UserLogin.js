@@ -11,7 +11,6 @@ const UserLogin = () => {
     const { email, password } = e.target.elements;
 
     if (email.value && password.value) {
-      console.log({ email: email.value, password: password.value });
       e.target.reset();
       setError({ status: false });
       navigate("/products");

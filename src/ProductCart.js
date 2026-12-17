@@ -1,5 +1,6 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
+import { placeholderFor } from "./placeholder";
 
 function ProductCart({ products }) {
   const { id } = useParams();
@@ -14,11 +15,14 @@ function ProductCart({ products }) {
       <h1 style={{ color: "green", textAlign: "center", marginBottom: "20px" }}>
         Product Cart
       </h1>
+      <p className="text-center">
+        Demo cart: nothing is ordered and no payment is taken.
+      </p>
       <div className="product-details d-flex align-items-center">
         <img
-          src={product.images[0]}
+          src={placeholderFor(product.category)}
           className="product-image"
-          alt={product.title}
+          alt={`${product.category} placeholder artwork`}
           style={{ width: "250px", height: "250px", marginRight: "20px" }}
         />
         <div>
@@ -50,7 +54,7 @@ function ProductCart({ products }) {
               Total Price: {product.price} EGP
             </h5>
             <Link to={`/products`} className="btn btn-success">
-              Checkout
+              Keep browsing
             </Link>
           </div>
         </div>

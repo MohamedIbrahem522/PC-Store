@@ -10,16 +10,18 @@ function Home() {
             <div className="card border-1 shadow-lg ">
               <div className="card-body hom text-center bg-dark">
                 <br />
-                <div class="glitch-wrapper">
-                  <div class="glitch" data-glitch="PC Store ">
+                <div className="glitch-wrapper">
+                  <div className="glitch" data-glitch="PC Store ">
                     PC Store{" "}
                   </div>
                 </div>{" "}
                 <br />
                 <h2 className="lead text-white">Welcome To PC Store</h2>
-                <br />
-                <Link to="/login" className="btn btn-primary btn-lg">
-                  Login
+                <p className="demo-note">
+                  Public demo of a React storefront. No sign-in, no payments.
+                </p>
+                <Link to="/products" className="btn btn-lg">
+                  Browse demo products
                 </Link>
               </div>
             </div>

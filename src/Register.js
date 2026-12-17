@@ -39,7 +39,6 @@ function Register() {
       actualData.tc !== null
     ) {
       if (actualData.password === actualData.password_confirmation) {
-        console.log(actualData);
         document.getElementById("registration-form").reset();
         setError({
           status: true,

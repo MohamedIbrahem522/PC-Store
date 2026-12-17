@@ -17,32 +17,60 @@
 .navbar-nav{
   margin-left: auto;
 }
-@media (max-width: 768px) {
-  .navbar {
-    flex-direction: column;
-    align-items: center;
-  }
+/* Visible menu control on small screens, and the demo labelling. */
+.navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  padding: 6px 10px;
+  border-radius: 6px;
+}
 
+.navbar-toggler-icon {
+  display: inline-block;
+  width: 1.5em;
+  height: 1.5em;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100%;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.demo-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background-color: #e11d2e;
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.demo-banner {
+  background-color: #1b1b1b;
+  color: #f6cdd1;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+  padding: 6px 12px;
+  border-bottom: 1px solid #e11d2e;
+}
+
+.demo-note {
+  color: #f6cdd1;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.home .card {
+  height: auto;
+}
+
+@media (max-width: 991px) {
   .navbar-nav {
-    flex-direction: column;
     align-items: center;
-  }
-
-  .navbar-brand {
-    text-align: center;
-  }
-}
-
-.navbar-toggler {
-  display: none;
-  @media (max-width: 768px) {
-    display: block;
-  }
-}
-.navbar-toggler {
-  display: none;
-  @media (max-width: 768px) {
-    display: block;
+    padding: 8px 0;
   }
 }
 
@@ -63,6 +91,14 @@
 
 .card-img-top{
   height:230px;
+  object-fit: contain;
+  background-color: #f5f5f5;
+  padding: 10px;
+}
+
+.detail-img {
+  max-width: 320px;
+  height: auto;
 }
 .pro{
   height:190px;
@@ -116,7 +152,7 @@
 
 .glitch {
   position: relative;
-  font-size: 80px;
+  font-size: clamp(38px, 10vw, 80px);
   font-weight: 700;
   line-height: 1.2;
   color: #fff;
