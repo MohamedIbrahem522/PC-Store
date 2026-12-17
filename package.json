@@ -2,7 +2,7 @@
   "name": "my-ecommerce-app",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://MohamedIbrahem522.github.io/PC-Store",
+  "homepage": ".",
   "dependencies": {
     "@auth0/auth0-react": "^2.2.1",
     "@emotion/react": "^11.11.1",
