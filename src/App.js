@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./App.css";
 import {
@@ -6,7 +6,8 @@ import {
   Route,
   Routes,
   Link,
-  NavLink
+  NavLink,
+  useLocation
 } from "react-router-dom";
 import ProductList from "./Products";
 import ProductDetails from "./ProductDetails";
@@ -15,18 +16,40 @@ import products from "./productsdata";
 import ProductCart from "./ProductCart";
 import About from "./About";
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 function DemoNotice() {
   return (
-    <div className="container mt-5 mb-5 text-center">
-      <h1 className="adr">Demo only</h1>
-      <p className="mt-3">
-        Sign-in and registration are switched off in this public demo. There are
-        no accounts, no payments and nothing is ordered.
-      </p>
-      <Link to="/products" className="btn btn-lg mt-2">
-        Browse demo products
-      </Link>
+    <div className="container">
+      <div className="about-wrap">
+        <span className="eyebrow">Demo only</span>
+        <h1>Sign-in is switched off</h1>
+        <p>
+          This public demo has no accounts, no payments and nothing is ordered.
+          Everything in the catalogue is browsable without signing in.
+        </p>
+        <Link to="/products" className="btn btn-accent btn-lg mt-2">
+          Browse products
+        </Link>
+      </div>
     </div>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container footer-inner">
+        <span>PC Store demo · React storefront by Mohamed Ibrahem</span>
+        <span>No sign-in · no payments · nothing is ordered</span>
+      </div>
+    </footer>
   );
 }
 
@@ -37,51 +60,43 @@ function App() {
   return (
     <div className="App">
       <Router>
-        <nav className="navbar navbar-expand-lg bg-dark">
-          <div className="container">
-            <Link className="navbar-brand" to="/" onClick={closeMenu}>
-              PC Store <span className="demo-badge">Demo</span>
+        <ScrollToTop />
+        <header className="site-header">
+          <div className="container header-inner">
+            <Link className="brand" to="/" onClick={closeMenu}>
+              PC Store<span className="brand-badge">Demo</span>
             </Link>
             <button
-              className="navbar-toggler"
+              className="menu-btn"
               type="button"
-              aria-controls="navbarNav"
+              aria-controls="site-nav"
               aria-expanded={menuOpen}
               aria-label="Toggle navigation"
               onClick={() => setMenuOpen(!menuOpen)}
             >
-              <span className="navbar-toggler-icon" />
+              <span className="menu-bar" />
+              <span className="menu-bar" />
+              <span className="menu-bar" />
             </button>
-            <div
-              className={`collapse navbar-collapse ${menuOpen ? "show" : ""}`}
-              id="navbarNav"
+            <nav
+              id="site-nav"
+              className={`site-nav ${menuOpen ? "open" : ""}`}
+              aria-label="Main"
             >
-              <ul className="navbar-nav">
-                <li className="nav-item">
-                  <NavLink className="nav-link" to="/" end onClick={closeMenu}>
-                    Home
-                  </NavLink>
-                </li>
-                <li className="nav-item">
-                  <NavLink className="nav-link" to="/about" onClick={closeMenu}>
-                    About
-                  </NavLink>
-                </li>
-                <li className="nav-item">
-                  <NavLink
-                    className="nav-link"
-                    to="/products"
-                    onClick={closeMenu}
-                  >
-                    Products
-                  </NavLink>
-                </li>
-              </ul>
-            </div>
+              <NavLink to="/" end onClick={closeMenu}>
+                Home
+              </NavLink>
+              <NavLink to="/products" onClick={closeMenu}>
+                Products
+              </NavLink>
+              <NavLink to="/about" onClick={closeMenu}>
+                About
+              </NavLink>
+            </nav>
           </div>
-        </nav>
-        <div className="demo-banner">
-          Demo store: no real sign-in, no payments, nothing is ordered.
+        </header>
+        <div className="demo-strip">
+          Demo store — no sign-in, no payments, nothing is ordered.
         </div>
         <main>
           <Routes>
@@ -103,6 +118,7 @@ function App() {
             />
           </Routes>
         </main>
+        <Footer />
       </Router>
     </div>
   );

@@ -1,62 +1,86 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
-import { placeholderFor } from "./placeholder";
+import { imageFor } from "./productImages";
+import "./App.css";
 
 function ProductCart({ products }) {
   const { id } = useParams();
   const product = products.find(p => p.id === parseInt(id, 10));
 
   if (!product) {
-    return <div>Product not found.</div>;
+    return (
+      <div className="container">
+        <div className="about-wrap">
+          <h1>Product not found</h1>
+          <p>That product is not in the demo catalogue.</p>
+          <Link to="/products" className="btn btn-accent btn-lg mt-2">
+            Back to the catalogue
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   return (
-    <div className="container mt-5">
-      <h1 style={{ color: "green", textAlign: "center", marginBottom: "20px" }}>
-        Product Cart
-      </h1>
-      <p className="text-center">
-        Demo cart: nothing is ordered and no payment is taken.
-      </p>
-      <div className="product-details d-flex align-items-center">
-        <img
-          src={placeholderFor(product.category)}
-          className="product-image"
-          alt={`${product.category} placeholder artwork`}
-          style={{ width: "250px", height: "250px", marginRight: "20px" }}
-        />
-        <div>
-          <div
-            className="product-info"
-            style={{
-              borderBottom: "2px solid green",
-              paddingBottom: "20px",
-              marginBottom: "8px"
-            }}
-          >
-            <h4 className="mt-5">
-              {product.title}
-            </h4>
-            <br />
-            <h5>
-              {product.Brand},
-              {product.category}
-            </h5>
-            <br />
-            <b>
-              <p>
-                Price: {product.price} EGP
+    <div className="cart-wrap">
+      <div className="container">
+        <nav className="breadcrumb-row" aria-label="Breadcrumb">
+          <Link to="/">Home</Link>
+          <span>/</span>
+          <Link to="/products">Catalogue</Link>
+          <span>/</span>
+          <span>Cart</span>
+        </nav>
+        <h1 className="page-title">Your cart</h1>
+        <p className="demo-note mb-4">
+          Demo cart: nothing is ordered and no payment is taken.
+        </p>
+
+        <div className="cart-grid">
+          <div className="cart-line">
+            <img src={imageFor(product)} alt={`${product.category} photo`} />
+            <div>
+              <p className="product-meta">
+                {product.Brand} · {product.category}
               </p>
-            </b>
+              <h3 className="product-title mb-1">
+                {product.title}
+              </h3>
+              <p className="price">
+                {product.price} <small>EGP</small>
+              </p>
+            </div>
           </div>
-          <div className="d-flex">
-            <h5 style={{ marginRight: "75px" }}>
-              Total Price: {product.price} EGP
-            </h5>
-            <Link to={`/products`} className="btn btn-success">
+
+          <aside className="summary-card">
+            <h2 className="summary-title">Order summary</h2>
+            <div className="summary-row">
+              <span>Items</span>
+              <span>1</span>
+            </div>
+            <div className="summary-row">
+              <span>Subtotal</span>
+              <span>
+                {product.price} EGP
+              </span>
+            </div>
+            <div className="summary-row">
+              <span>Delivery</span>
+              <span>Not available in demo</span>
+            </div>
+            <div className="summary-row total">
+              <span>Total</span>
+              <span>
+                {product.price} EGP
+              </span>
+            </div>
+            <Link to="/products" className="btn btn-accent btn-lg w-100 mt-3">
               Keep browsing
             </Link>
-          </div>
+            <p className="demo-note mt-3">
+              Checkout is switched off in this public demo.
+            </p>
+          </aside>
         </div>
       </div>
     </div>
