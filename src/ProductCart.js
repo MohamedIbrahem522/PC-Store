@@ -1,9 +1,12 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
 import { imageFor } from "./productImages";
+import { useLang } from "./i18n";
+import { money } from "./format";
 import "./App.css";
 
 function ProductCart({ products }) {
+  const { t } = useLang();
   const { id } = useParams();
   const product = products.find(p => p.id === parseInt(id, 10));
 
@@ -11,10 +14,10 @@ function ProductCart({ products }) {
     return (
       <div className="container">
         <div className="about-wrap">
-          <h1>Product not found</h1>
-          <p>That product is not in the demo catalogue.</p>
+          <h1>{t.notFound}</h1>
+          <p>{t.notFoundBody}</p>
           <Link to="/products" className="btn btn-accent btn-lg mt-2">
-            Back to the catalogue
+            {t.backToCat}
           </Link>
         </div>
       </div>
@@ -25,15 +28,15 @@ function ProductCart({ products }) {
     <div className="cart-wrap">
       <div className="container">
         <nav className="breadcrumb-row" aria-label="Breadcrumb">
-          <Link to="/">Home</Link>
+          <Link to="/">{t.home}</Link>
           <span>/</span>
-          <Link to="/products">Catalogue</Link>
+          <Link to="/products">{t.catalogue}</Link>
           <span>/</span>
-          <span>Cart</span>
+          <span>{t.cart}</span>
         </nav>
-        <h1 className="page-title">Your cart</h1>
+        <h1 className="page-title">{t.cartTitle}</h1>
         <p className="demo-note mb-4">
-          Demo cart: nothing is ordered and no payment is taken.
+          {t.cartDemo}
         </p>
 
         <div className="cart-grid">
@@ -47,35 +50,35 @@ function ProductCart({ products }) {
                 {product.title}
               </h3>
               <p className="price">
-                {product.price} <small>EGP</small>
+                {money(product.price)} <small>{t.currency}</small>
               </p>
             </div>
           </div>
 
           <aside className="summary-card">
-            <h2 className="summary-title">Order summary</h2>
+            <h2 className="summary-title">{t.summary}</h2>
             <div className="summary-row">
-              <span>Items</span>
+              <span>{t.summaryRows[0]}</span>
               <span>1</span>
             </div>
             <div className="summary-row">
-              <span>Subtotal</span>
+              <span>{t.summaryRows[1]}</span>
               <span>
-                {product.price} EGP
+                {money(product.price)} {t.currency}
               </span>
             </div>
             <div className="summary-row">
-              <span>Delivery</span>
-              <span>Not available in demo</span>
+              <span>{t.summaryRows[2]}</span>
+              <span>{t.deliveryNa}</span>
             </div>
             <div className="summary-row total">
-              <span>Total</span>
+              <span>{t.summaryRows[3]}</span>
               <span>
-                {product.price} EGP
+                {money(product.price)} {t.currency}
               </span>
             </div>
             <Link to="/products" className="btn btn-accent btn-lg w-100 mt-3">
-              Keep browsing
+              {t.keepShopping}
             </Link>
             <p className="demo-note mt-3">
               Checkout is switched off in this public demo.
