@@ -176,6 +176,16 @@ function Footer() {
       </div>
       <div className="container footer-base">
         <span>{t.footCopy(year)}</span>
+        <span className="credit-line">
+          {t.credit}{" "}
+          <a
+            href="https://my-portfolio-gamma-five-35.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t.creditName}
+          </a>
+        </span>
         <span>{t.footLegal}</span>
       </div>
     </footer>
