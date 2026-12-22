@@ -162,7 +162,9 @@ function ProductList() {
                   {!product.Availability && <span className="g-oos">{t.outOfStock}</span>}
                 </Link>
                 <div className="g-body">
-                  <span className="g-brand">{product.Brand}</span>
+                  {!(product.Brand && product.title && product.title.toLowerCase().startsWith(product.Brand.toLowerCase())) && (
+                    <span className="g-brand">{product.Brand}</span>
+                  )}
                   <h3 className="g-title">
                     <Link to={`/products/${product.id}`}>{product.title}</Link>
                   </h3>
